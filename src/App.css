@@ -1,38 +1,120 @@
-.App {
+/* App.css - polished styles for portfolio */
+:root{
+  --dark-bg:#0f172a;
+  --card-bg:rgba(255,255,255,0.04);
+  --accent:#06b6d4;
+  --muted:#94a3b8;
+  --text:#f1f5f9;
+}
+
+body {
+  background: var(--dark-bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  padding-top: 72px; /* for fixed nav */
+}
+
+/* Light mode */
+body.light-mode {
+  background: #f8fafc;
+  color: #0b1220;
+}
+
+/* Hero */
+.hero { padding: 40px 0; }
+.profile-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 18px;
+  display: inline-block;
   text-align: center;
 }
+.profile-img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 4px solid rgba(255,255,255,0.06); }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* skill pills */
+.skill-pill {
+  background: rgba(255,255,255,0.04);
+  padding: 8px 12px;
+  border-radius: 999px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  display:inline-block;
+  transition: transform .18s ease, background .18s ease;
+}
+.skill-pill:hover { transform: translateY(-4px); background: var(--accent); color: #000; }
+
+/* timeline */
+.timeline { position: relative; padding-left: 18px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--accent), rgba(6,182,212,0.4));
+}
+.timeline-item { position: relative; margin-bottom: 20px; padding-left: 12px; }
+.timeline-item::before {
+  content:'';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* project cards */
+.project-card {
+  background: var(--card-bg);
+  border: none;
+  border-radius: 10px;
+  transition: transform .28s ease, box-shadow .28s ease;
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+.project-card .project-avatar { width: 64px; height: 64px; object-fit:cover }
+
+/* modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.7);
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  z-index: 1200;
+  padding: 20px;
+}
+.modal-card {
+  width: 100%;
+  max-width: 920px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+}
+.modal-body img.modal-img { width: 100%; max-height: 300px; object-fit: cover; border-radius:8px; margin-bottom:10px; }
+
+/* floating action button */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1100;
+  background: linear-gradient(90deg, var(--accent), #3dd5f2);
+  color: #022;
+  padding: 12px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(6,182,212,0.18);
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* responsive tweaks */
+@media (max-width: 768px) {
+  .profile-img { width: 100px; height:100px }
+  .modal-card { padding: 16px }
 }
